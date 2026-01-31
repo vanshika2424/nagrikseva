@@ -1,0 +1,194 @@
+Project Title: NagrikSeva – AI Civic Issue Assistant Web App
+
+📌 Goal
+
+Build a full-stack web application called NagrikSeva.
+It is an AI-powered civic assistant that allows users to report city issues, receive guidance, connect to relevant authorities, track issue status, and visualize issues on a city heatmap.
+
+This is a hackathon prototype, so simulated authority updates are acceptable.
+
+🧱 TECH STACK TO USE
+
+Frontend: React.js
+Styling: Tailwind CSS
+Backend: Node.js + Express
+Database: Firebase Firestore (or simple in-memory DB if faster)
+AI: Use an AI API (like OpenAI) for issue classification and response generation
+
+🌐 CORE FEATURES TO IMPLEMENT
+1️⃣ Chat Assistant Page (Main Page)
+
+Route: /
+
+A chat-style interface where users describe civic problems.
+
+UI:
+
+Header: “NagrikSeva 🇮🇳”
+
+Location display (mock or manual entry)
+
+Chat window with message bubbles
+
+Input box with send button and mic icon (UI only)
+
+Behavior:
+When user sends a message:
+
+Send text to backend /api/chat
+
+Backend uses AI to:
+
+Classify issue into one category:
+Waste, Water, Air, Transport, Energy
+
+Generate short guidance text
+
+Return:
+
+Category
+
+Guidance steps
+
+Suggested authority
+
+Display assistant response and show buttons:
+
+Submit Report
+
+Just Get Advice
+
+If “Submit Report” clicked:
+POST to /api/report and redirect to /reports
+
+2️⃣ My Reports Page
+
+Route: /reports
+
+Display all user reports as cards or table:
+
+Each report shows:
+
+Issue description
+
+Category
+
+Location
+
+Date
+
+Status badge:
+Reported / Forwarded / In Progress / Resolved
+
+Clicking a report opens /reports/:id
+
+3️⃣ Report Detail Page
+
+Route: /reports/:id
+
+Show:
+
+Full description
+
+Category
+
+Location
+
+Authority
+
+Status timeline
+
+If status is “Resolved”, show:
+Buttons:
+
+Yes, Fixed
+
+No, Still Not Fixed
+
+“No” should change status back to “In Progress”.
+
+4️⃣ Admin Panel
+
+Route: /admin
+
+Table of all reports with:
+
+Issue
+
+Category
+
+Location
+
+Current status
+
+Dropdown to update status
+
+Status changes must update database and reflect on user pages.
+
+5️⃣ Heatmap Page (USP Feature)
+
+Route: /insights
+
+Display a map (use Leaflet.js or Google Maps API).
+
+Plot report locations as a heatmap:
+
+More reports = stronger heat color
+
+Add filter by category
+
+6️⃣ Smart Reminder (USP)
+
+If a report is not resolved after some time, show a “Send Reminder” button in report detail page.
+
+This just logs a reminder event (no real notifications needed).
+
+🤖 AI BACKEND LOGIC
+
+Create endpoint /api/chat:
+
+Input: user message
+Use AI API to:
+
+Classify category
+
+Generate friendly civic guidance
+
+Return JSON:
+{
+category: "",
+guidance: "",
+authority: ""
+}
+
+If AI fails, fallback to keyword matching.
+
+🗄 DATABASE SCHEMA
+
+Collection: reports
+
+Fields:
+
+id
+
+description
+
+category
+
+location
+
+status
+
+authority
+
+createdAt
+
+🎨 DESIGN REQUIREMENTS
+
+Green + white civic theme
+
+Chat bubbles rounded
+
+Mobile responsive
+
+Clean dashboard cards
